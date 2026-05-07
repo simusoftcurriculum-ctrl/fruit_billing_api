@@ -24,9 +24,11 @@ fruit_count = {
 # HOME ROUTE
 # -----------------------------
 
-
-
-
+@app.get("/")
+def home():
+    return {
+        "message": "Fruit Billing API Running"
+    }
 
 # -----------------------------
 # ADD ITEM
