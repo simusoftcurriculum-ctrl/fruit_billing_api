@@ -15,17 +15,19 @@ app.add_middleware(
 # PRICE LIST
 # -----------------------------
 PRICES = {
-    "apple": 10,
-    "banana": 5,
-    "orange": 8
+    "pear": 20,
+    "strawberry": 15,
+    "pineapple": 30,
+    "orange": 10
 }
 
 # -----------------------------
 # CURRENT CART STORAGE
 # -----------------------------
 fruit_count = {
-    "apple": 0,
-    "banana": 0,
+    "pear": 0,
+    "strawberry": 0,
+    "pineapple": 0,
     "orange": 0
 }
 
@@ -45,18 +47,38 @@ def home():
 @app.post("/add_item")
 def add_item(data: dict):
 
-    fruit = data["fruit"].lower()
+    fruit = data.get("fruit")
+
+    if not fruit:
+        return {
+            "success": False,
+            "error": "Fruit name missing"
+        }
+
+    fruit = fruit.strip().lower()
 
     if fruit in fruit_count:
+
         fruit_count[fruit] += 1
 
+        total = 0
+        for item, count in fruit_count.items():
+            total += count * PRICES[item]
+
         return {
+            "success": True,
             "message": f"{fruit} added",
-            "count": fruit_count[fruit]
+            "fruit": fruit,
+            "count": fruit_count[fruit],
+            "cart": fruit_count,
+            "total_amount": total
         }
 
     return {
-        "error": "Unknown fruit"
+        "success": False,
+        "error": "Unknown fruit",
+        "received": fruit,
+        "allowed_fruits": list(fruit_count.keys())
     }
 
 # -----------------------------
