@@ -164,7 +164,8 @@ PRICES = {
     "grapes": 20,
     "strawberry": 15,
     "pineapple": 30,
-    "orange": 10
+    "orange": 10,
+    "pear": 20
 }
 
 # -----------------------------
