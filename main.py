@@ -15,7 +15,7 @@ app.add_middleware(
 # PRICE LIST
 # -----------------------------
 PRICES = {
-    "pear": 20,
+    "Grapes": 20,
     "strawberry": 15,
     "pineapple": 30,
     "orange": 10
@@ -25,7 +25,7 @@ PRICES = {
 # CURRENT CART STORAGE
 # -----------------------------
 fruit_count = {
-    "pear": 0,
+    "grapes": 0,
     "strawberry": 0,
     "pineapple": 0,
     "orange": 0
